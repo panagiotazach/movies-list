@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import MovieCard from "./MovieCard.tsx"
 
 interface Movie {
     id: string;
@@ -18,12 +18,15 @@ const MovieList = () => {
     const [movies, setMovies] = useState<Movie[]>(initialMovies);
 
     return (
+     <>
         <div className="mx-auto mt-8 max-w-md">
             <ul className="space-y-2">
                 {movies.map((movie: Movie) => (
-                    <li key={movie.id} className="rounded-lg border bg-white p-4">
-                        {movie.title}
-                    </li>
+                    <MovieCard
+                        key={movie.id}
+                        title={movie.title}
+                        watched={movie.watched}
+                    />
                 ))}
             </ul>
 
@@ -31,6 +34,7 @@ const MovieList = () => {
                 {movies.length === 0 ? "Δεν υπάρχουν ταινίες." : `${movies.length} ταινίες`}
             </p>
         </div>
+     </>
     )
 }
 
