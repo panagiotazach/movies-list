@@ -31,6 +31,14 @@ const MovieList = () => {
         setText("");
     }
 
+   const deleteMovie = (id: string) => {
+        setMovies(prev => prev.filter(movie => movie.id !== id));
+   }
+   const toggleMovie = (id: string) => {
+        setMovies(prev => prev.map(movie =>
+        movie.id === id ? { ...movie, watched: !movie.watched} : movie
+        ));
+   }
 
     return (
      <>
@@ -56,6 +64,8 @@ const MovieList = () => {
                         key={movie.id}
                         title={movie.title}
                         watched={movie.watched}
+                        onToggle={() => toggleMovie(movie.id)}
+                        onDelete={() => deleteMovie(movie.id)}
                     />
                 ))}
             </ul>
