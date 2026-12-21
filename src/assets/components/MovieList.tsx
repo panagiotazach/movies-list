@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import MovieCard from "./MovieCard.tsx"
+
 
 interface Movie {
     id: string;
@@ -15,8 +16,23 @@ const initialMovies: Movie[] = [
 
 const MovieList = () => {
 
-    const [movies, setMovies] = useState<Movie[]>(initialMovies);
+    const [movies, setMovies] = useState<Movie[]>(() => {
+        const saved= localStorage.getItem("movies");
+        return saved ? JSON.parse(saved) : initialMovies;
+    });
+
     const [text, setText] = useState("");
+
+
+    useEffect(() => {
+        localStorage.setItem("movies", JSON.stringify(movies));
+    }, [movies]);
+
+    useEffect(() => {
+        const toWatch = movies.filter(movie => !movie.watched).length;
+        document.title = `Να δω: ${toWatch} ταινίες`
+    }, [movies]);
+
 
     const addMovie = () => {
         if (text.trim() === "") {
