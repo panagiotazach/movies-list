@@ -16,10 +16,40 @@ const initialMovies: Movie[] = [
 const MovieList = () => {
 
     const [movies, setMovies] = useState<Movie[]>(initialMovies);
+    const [text, setText] = useState("");
+
+    const addMovie = () => {
+        if (text.trim() === "") {
+            return;
+        }
+        const newMovie: Movie = {
+            id: crypto.randomUUID(),
+            title: text.trim(),
+            watched: false,
+        }
+        setMovies(prev => [...prev, newMovie]);
+        setText("");
+    }
+
 
     return (
      <>
         <div className="mx-auto mt-8 max-w-md">
+            <div className="flex gap-2 mb-4">
+                <input
+                    type="text"
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
+                    className="flex-1 border bg-white px-4 py-2"
+                    placeholder="Νέα ταινία"
+                />
+                <button
+                    className="bg-gray-900 px-4 py-2 text-white cursor-pointer"
+                    onClick={addMovie}
+                >
+                    Προσθήκη
+                </button>
+            </div>
             <ul className="space-y-2">
                 {movies.map((movie: Movie) => (
                     <MovieCard
